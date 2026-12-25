@@ -73,3 +73,5 @@ a.case-link{display:inline-block;font-weight:650;text-decoration:underline;text-
 .project-shortcuts{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:750px){.project-shortcuts{grid-template-columns:1fr 1fr}.project-shortcuts a{border-bottom:1px solid #ddd}.project-shortcuts a:nth-child(2n){border-right:0}.project-shortcuts a:last-child{grid-column:1/-1;border-bottom:0}}
 
 .mechanics-equation{display:block;font-family:Cambria,Georgia,serif;font-size:18px;line-height:1.4;margin:6px 0 8px;color:#191919}.workflow-row .mechanics-equation+span{display:block}
+
+.spear-figure-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 20px 12px}.spear-figure-grid figure{border:1px solid #ddd;background:#fff}.spear-figure-grid figure:last-child{grid-column:1/-1}.spear-figure-grid img{height:auto!important;max-height:none!important;object-fit:contain}.spear-figure-grid figcaption{padding:8px;color:#555;font-size:12px}@media(max-width:750px){.spear-figure-grid{grid-template-columns:1fr;padding:0 12px 12px}.spear-figure-grid figure:last-child{grid-column:auto}}
