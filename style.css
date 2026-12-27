@@ -81,3 +81,11 @@ a.case-link{display:inline-block;font-weight:650;text-decoration:underline;text-
 .slide-video{background:#111}.slide-video video{display:block;width:100%;height:100%;max-height:420px;object-fit:contain;background:#111}.slider-controls{flex-wrap:wrap}
 
 .featured-ddes{aspect-ratio:1652/1144;min-height:0}.featured-ddes video{max-height:none;width:100%;height:100%;object-fit:contain}
+
+/* Paired Spear homepage slide: separate archived visualization and sweep. */
+.spear-slide .spear-hero-pair{display:grid;grid-template-rows:minmax(0,0.9fr) minmax(0,1.1fr);gap:6px;align-items:stretch;min-height:0;padding:8px}
+.spear-slide .spear-hero-pair figure{display:flex;flex-direction:column;min-height:0;width:100%;margin:0;overflow:hidden}
+.spear-slide .spear-hero-pair img{flex:1 1 auto;min-height:0;height:0;max-height:none;width:100%;object-fit:contain}
+.spear-slide .spear-hero-pair figcaption{flex:0 0 auto;background:#fff;color:#555;font-size:11px;line-height:1.2;text-align:center;padding:3px 4px}
+@media(max-width:600px){.spear-slide .spear-hero-pair{padding:5px;gap:3px}.spear-slide .spear-hero-pair figcaption{font-size:9px}}
+@media(max-width:600px){.slider-controls{flex-wrap:nowrap;gap:6px}.slider-controls>button{padding:6px 8px;font-size:13px;white-space:nowrap}.slider-controls .slide-status{font-size:10px;white-space:nowrap}.slider-dots{gap:4px;flex-shrink:0}.slider-dots button{width:8px;height:8px;padding:0}}
