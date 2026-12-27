@@ -1,0 +1,86 @@
+[
+  {
+    "mach": "0.7",
+    "cd": 0.040377,
+    "file": "ellipse-fields/mach-00.jpg",
+    "status": "iteration_limit"
+  },
+  {
+    "mach": "0.8",
+    "cd": 0.071453,
+    "file": "ellipse-fields/mach-01.jpg",
+    "status": "iteration_limit"
+  },
+  {
+    "mach": "0.9",
+    "cd": 0.175857,
+    "file": "ellipse-fields/mach-02.jpg",
+    "status": "iteration_limit"
+  },
+  {
+    "mach": "0.9167",
+    "cd": 0.199572,
+    "file": "ellipse-fields/mach-03.jpg",
+    "status": "iteration_limit"
+  },
+  {
+    "mach": "0.9333",
+    "cd": 0.223821,
+    "file": "ellipse-fields/mach-04.jpg",
+    "status": "iteration_limit"
+  },
+  {
+    "mach": "0.95",
+    "cd": 0.225919,
+    "file": "ellipse-fields/mach-05.jpg",
+    "status": "iteration_limit"
+  },
+  {
+    "mach": "1.0",
+    "cd": 0.21807,
+    "file": "ellipse-fields/mach-06.jpg",
+    "status": "iteration_limit"
+  },
+  {
+    "mach": "1.05",
+    "cd": 0.211669,
+    "file": "ellipse-fields/mach-07.jpg",
+    "status": "iteration_limit"
+  },
+  {
+    "mach": "1.1",
+    "cd": 0.205614,
+    "file": "ellipse-fields/mach-08.jpg",
+    "status": "iteration_limit"
+  },
+  {
+    "mach": "1.2",
+    "cd": 0.194559,
+    "file": "ellipse-fields/mach-09.jpg",
+    "status": "iteration_limit"
+  },
+  {
+    "mach": "1.3",
+    "cd": 0.19033,
+    "file": "ellipse-fields/mach-10.jpg",
+    "status": "iteration_limit"
+  },
+  {
+    "mach": "1.4",
+    "cd": 0.187302,
+    "file": "ellipse-fields/mach-11.jpg",
+    "status": "iteration_limit"
+  },
+  {
+    "mach": "1.5",
+    "cd": 0.183944,
+    "file": "ellipse-fields/mach-12.jpg",
+    "status": "iteration_limit"
+  },
+  {
+    "mach": "3.0",
+    "cd": 0.142266,
+    "file": "ellipse-fields/mach-13.jpg",
+    "status": "iteration_limit"
+  }
+]

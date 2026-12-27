@@ -57,7 +57,130 @@
 </div></article>
 <div class="cards">
 <article class="card" id="airfoil-cgrid"><figure><a href="structured-airfoil-cgrid.png" title="Open full-resolution figure"><img src="structured-airfoil-cgrid.png" alt="Structured C-grid and near-wake detail around a NACA 2412 airfoil" loading="lazy" style="height:auto;max-height:none;object-fit:contain"></a><figcaption>NACA 2412 C-grid with finite trailing edge</figcaption></figure><div class="card-body"><div class="tags"><span>Gmsh</span><span>Python</span><span>SU2</span></div><h3>Structured airfoil mesh generator</h3><p>Reusable C-grid generator with spline-defined airfoils, independent surface resolution and conformal wake blocks. Exported meshes were checked for complete boundary coverage.</p><div class="fact"><strong>146,880</strong> quadrilateral cells in the default example</div></div></article>
-<article class="card" id="ellipse-mach" style="grid-column:1/-1"><figure><a href="ellipse-mach-fields.png" title="Open full-resolution Mach contours"><img src="ellipse-mach-fields.png" alt="Nine archived 2D ellipse RANS fields from Mach 0.7 to 1.5 on a common color scale" style="height:auto;max-height:none" loading="lazy"></a><figcaption>Actual saved SU2 RANS Mach contours · all nine points · common color scale. Click the image to enlarge.</figcaption></figure><figure><img src="ellipse-sweep.png" alt="Drag coefficient versus Mach number for an ellipse, all points at iteration limit"><figcaption>Transonic drag sweep; iteration-limited points</figcaption></figure><div class="card-body"><div class="tags"><span>Compressible flow</span><span>RANS</span></div><h3>Ellipse drag across Mach</h3><p>Automated nine-point Mach sweep of a two-dimensional ellipse for examining transonic drag-rise behavior and solver convergence.</p><div class="fact"><strong>0.7–1.5</strong> freestream Mach range</div><details><summary>Method & limitations</summary><p>Spalart–Allmaras RANS, a second-order reconstruction and a 3,000-iteration cap. All nine results were reported at the iteration limit, even where force histories appeared steady. The trend is therefore provisional and no grid-converged drag claim is made.</p></details></div></article>
+<article class="card" id="ellipse-mach" style="grid-column:1/-1">
+<div class="card-body"><div class="tags"><span>Compressible flow</span><span>RANS</span><span>Interactive CFD</span></div><h3>Ellipse drag across Mach</h3><p>Fourteen saved steady RANS-SA solutions for a two-dimensional ellipse, exploring transonic drag rise and supersonic flow.</p></div>
+<figure style="padding:12px 12px 4px;background:#fff">
+<div style="max-width:880px;margin:0 auto">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:8px 6px;color:#252525"><label for="ellipse-mach-slider" style="font-weight:700">Freestream Mach</label><output id="ellipse-mach-label" for="ellipse-mach-slider" style="font-variant-numeric:tabular-nums;font-weight:700">Mach 0.95 &middot; C<sub>D</sub> 0.22592</output></div>
+<input id="ellipse-mach-slider" type="range" min="0" max="13" step="1" value="5" aria-valuetext="Mach 0.95" style="display:block;width:100%;margin:10px 0;accent-color:#111;touch-action:pan-y" list="ellipse-mach-ticks">
+<datalist id="ellipse-mach-ticks"><option value="0"></option><option value="1"></option><option value="2"></option><option value="3"></option><option value="4"></option><option value="5"></option><option value="6"></option><option value="7"></option><option value="8"></option><option value="9"></option><option value="10"></option><option value="11"></option><option value="12"></option><option value="13"></option></datalist>
+<div style="display:flex;justify-content:space-between;font-size:12px;color:#555;margin-bottom:10px"><span>0.7</span><span>14 recorded Mach points</span><span>3.0</span></div>
+<a id="ellipse-mach-image-link" href="ellipse-fields/mach-05.jpg" title="Open full-resolution Mach contour"><img id="ellipse-mach-image" src="ellipse-fields/mach-05.jpg" alt="Saved SU2 ellipse Mach contour at freestream Mach 0.95" width="962" height="518" style="display:block;width:100%;height:auto;max-height:none;object-fit:contain" loading="lazy"></a>
+</div>
+<figcaption>Move the slider to select a saved CFD case. All images share a local Mach color scale of 0&ndash;3.5; no interpolation between cases.</figcaption>
+</figure>
+<figure style="padding:8px 12px;background:#fff"><a href="ellipse-sweep.png" title="Open full-resolution drag graph"><img src="ellipse-sweep.png" alt="Drag coefficient versus Mach number for the ellipse, with transonic detail; all fourteen points iteration-limited" style="width:100%;height:auto;max-height:none;object-fit:contain" loading="lazy"></a><figcaption>Recorded drag coefficient across Mach 0.7&ndash;3.0; open markers are iteration-limited.</figcaption></figure>
+<div class="card-body"><div class="fact"><strong>0.7&ndash;3.0</strong> freestream Mach range &middot; 68,207 cells</div><details><summary>Method &amp; limitations</summary><p>Spalart&ndash;Allmaras RANS, second-order reconstruction and a 3,000-iteration cap. All 14 cases reached the iteration limit, even where force histories appeared steady. The trend is provisional; no grid-converged drag claim is made.</p></details></div>
+<script type="application/json" id="ellipse-mach-data">[
+  {
+    "mach": "0.7",
+    "cd": 0.040377,
+    "file": "ellipse-fields/mach-00.jpg",
+    "status": "iteration_limit"
+  },
+  {
+    "mach": "0.8",
+    "cd": 0.071453,
+    "file": "ellipse-fields/mach-01.jpg",
+    "status": "iteration_limit"
+  },
+  {
+    "mach": "0.9",
+    "cd": 0.175857,
+    "file": "ellipse-fields/mach-02.jpg",
+    "status": "iteration_limit"
+  },
+  {
+    "mach": "0.9167",
+    "cd": 0.199572,
+    "file": "ellipse-fields/mach-03.jpg",
+    "status": "iteration_limit"
+  },
+  {
+    "mach": "0.9333",
+    "cd": 0.223821,
+    "file": "ellipse-fields/mach-04.jpg",
+    "status": "iteration_limit"
+  },
+  {
+    "mach": "0.95",
+    "cd": 0.225919,
+    "file": "ellipse-fields/mach-05.jpg",
+    "status": "iteration_limit"
+  },
+  {
+    "mach": "1.0",
+    "cd": 0.21807,
+    "file": "ellipse-fields/mach-06.jpg",
+    "status": "iteration_limit"
+  },
+  {
+    "mach": "1.05",
+    "cd": 0.211669,
+    "file": "ellipse-fields/mach-07.jpg",
+    "status": "iteration_limit"
+  },
+  {
+    "mach": "1.1",
+    "cd": 0.205614,
+    "file": "ellipse-fields/mach-08.jpg",
+    "status": "iteration_limit"
+  },
+  {
+    "mach": "1.2",
+    "cd": 0.194559,
+    "file": "ellipse-fields/mach-09.jpg",
+    "status": "iteration_limit"
+  },
+  {
+    "mach": "1.3",
+    "cd": 0.19033,
+    "file": "ellipse-fields/mach-10.jpg",
+    "status": "iteration_limit"
+  },
+  {
+    "mach": "1.4",
+    "cd": 0.187302,
+    "file": "ellipse-fields/mach-11.jpg",
+    "status": "iteration_limit"
+  },
+  {
+    "mach": "1.5",
+    "cd": 0.183944,
+    "file": "ellipse-fields/mach-12.jpg",
+    "status": "iteration_limit"
+  },
+  {
+    "mach": "3.0",
+    "cd": 0.142266,
+    "file": "ellipse-fields/mach-13.jpg",
+    "status": "iteration_limit"
+  }
+]</script>
+<script>
+(function () {
+  const cases = JSON.parse(document.getElementById('ellipse-mach-data').textContent);
+  const slider = document.getElementById('ellipse-mach-slider');
+  const label = document.getElementById('ellipse-mach-label');
+  const image = document.getElementById('ellipse-mach-image');
+  const link = document.getElementById('ellipse-mach-image-link');
+  function selectCase() {
+    const entry = cases[Number(slider.value)];
+    if (!entry) return;
+    image.src = entry.file;
+    image.alt = 'Saved SU2 ellipse Mach contour at freestream Mach ' + entry.mach;
+    link.href = entry.file;
+    label.textContent = 'Mach ' + entry.mach + ' · Cd ' + entry.cd.toFixed(5);
+    slider.setAttribute('aria-valuetext', 'Mach ' + entry.mach);
+  }
+  slider.addEventListener('input', selectCase);
+  slider.addEventListener('change', selectCase);
+  selectCase();
+  // The entire set is small; preload the frames on idle for a smooth slider.
+  const preload = function () { cases.forEach(function (entry) { const img = new Image(); img.src = entry.file; }); };
+  if ('requestIdleCallback' in window) window.requestIdleCallback(preload); else window.setTimeout(preload, 600);
+})();
+</script></article>
 </div>
 </div>
 <div class="case-group" id="propulsion"><div class="group-heading"><span>01.3</span><h3>Propulsion &amp; turbomachinery</h3></div>
