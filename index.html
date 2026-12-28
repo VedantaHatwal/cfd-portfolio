@@ -32,6 +32,758 @@
 </div><p class="note" style="margin:0 0 24px"><a href="#forward-swept-wing" style="text-decoration:underline">View forward-swept wing aeroelasticity &rarr;</a></p>
 </div>
 <div class="case-group" id="aerodynamics"><div class="group-heading"><span>01.2</span><h3>Aerodynamics &amp; optimization</h3></div>
+<article class="card mach09-card" id="mach09-optimization">
+  <div class="card-body">
+    <div class="tags"><span>SU2</span><span>Discrete adjoint</span><span>Hicks&ndash;Henne &rarr; FFD</span><span>Mach 0.90</span></div>
+    <h3>Transonic airfoil optimization</h3>
+    <p>Sequential inviscid aerodynamic shape optimization: Hicks&ndash;Henne first, followed by free-form deformation and joint angle-of-attack optimization.</p>
+    <div class="mach09-summary">
+      <div><small>INITIAL DESIGN</small><strong>3.406</strong><span>Lift / drag</span></div>
+      <div><small>HICKS&ndash;HENNE HANDOFF</small><strong>8.304</strong><span>DSN 005</span></div>
+      <div class="mach09-best"><small>BEST ACCEPTED FFD</small><strong>9.631</strong><span>+182.8% vs initial</span></div>
+    </div>
+  </div>
+  <div class="mach09-explorer">
+    <div class="mach09-controls">
+      <div><label for="mach09-slider" class="mach09-caption">SAVED DESIGN TIMELINE</label><output id="mach09-label" for="mach09-slider">FFD DSN 038</output></div>
+      <div class="mach09-actions"><button type="button" id="mach09-start">Start</button><button type="button" id="mach09-best">Best</button><button type="button" id="mach09-prev" aria-label="Previous saved design">&larr;</button><button type="button" id="mach09-next" aria-label="Next saved design">&rarr;</button></div>
+    </div>
+    <input type="range" id="mach09-slider" min="0" max="44" value="44" step="1" aria-label="Select a saved airfoil design" aria-valuetext="FFD DSN 038">
+    <div class="mach09-range-ends"><span>Hicks&ndash;Henne</span><span>45 saved CFD evaluations</span><span>FFD</span></div>
+    <div id="mach09-strip" class="mach09-strip" role="group" aria-label="Scrollable design evaluations"></div>
+    <div class="mach09-live" aria-live="polite"><strong id="mach09-ld">L/D 9.631</strong><span id="mach09-forces"></span><span id="mach09-status"></span></div>
+    <div class="mach09-panels">
+      <figure><a id="mach09-mach-link" href="mach09-opt/ffd-038-mach.jpg"><img id="mach09-mach-img" src="mach09-opt/ffd-038-mach.jpg" alt="Mach contour for FFD DSN 038" loading="lazy" width="747" height="408"></a><figcaption>Actual saved VTU &middot; common Mach scale 0&ndash;1.8</figcaption></figure>
+      <figure><a id="mach09-cp-link" href="mach09-opt/ffd-038-cp.jpg"><img id="mach09-cp-img" src="mach09-opt/ffd-038-cp.jpg" alt="Surface pressure coefficient for FFD DSN 038" loading="lazy" width="747" height="408"></a><figcaption>Actual surface Cp &middot; inverted axis, fixed scale</figcaption></figure>
+    </div>
+    <figure class="mach09-efficiency"><a href="mach09-opt/efficiency.png"><img src="mach09-opt/efficiency.png" alt="Recorded lift-to-drag ratio for Hicks-Henne and FFD design evaluations, with trial points distinguished" loading="lazy" width="1392" height="449"></a><figcaption>Efficiency vs saved design evaluation. FFD restarted from Hicks&ndash;Henne DSN 005; open markers are unaccepted FFD trials.</figcaption></figure>
+  </div>
+  <div class="card-body"><details><summary>Method &amp; limitations</summary><p>Euler / HLLC at Mach 0.90. FFD jointly optimizes shape and angle of attack with an 8% minimum thickness constraint. These are inviscid optimization results, not a validated viscous aircraft performance prediction. Hicks&ndash;Henne DSN 008 has no complete saved flow VTU and is omitted. The FFD handoff uses the original DSN 005 mesh.</p></details></div>
+  <script type="application/json" id="mach09-data">{
+  "cases": [
+    {
+      "stage": "HH",
+      "design": 1,
+      "label": "Hicks–Henne DSN 001",
+      "index": 1,
+      "machfile": "mach09-opt/hh-001-mach.jpg",
+      "cpfile": "mach09-opt/hh-001-cp.jpg",
+      "ld": 3.40609,
+      "cl": 0.44345,
+      "cd": 0.13019,
+      "aoa": 3.0,
+      "accepted": null,
+      "accepted_iteration": null,
+      "feasible": null
+    },
+    {
+      "stage": "HH",
+      "design": 2,
+      "label": "Hicks–Henne DSN 002",
+      "index": 2,
+      "machfile": "mach09-opt/hh-002-mach.jpg",
+      "cpfile": "mach09-opt/hh-002-cp.jpg",
+      "ld": 3.64892,
+      "cl": 0.46197,
+      "cd": 0.1266,
+      "aoa": 3.0,
+      "accepted": null,
+      "accepted_iteration": null,
+      "feasible": null
+    },
+    {
+      "stage": "HH",
+      "design": 3,
+      "label": "Hicks–Henne DSN 003",
+      "index": 3,
+      "machfile": "mach09-opt/hh-003-mach.jpg",
+      "cpfile": "mach09-opt/hh-003-cp.jpg",
+      "ld": 5.18647,
+      "cl": 0.55685,
+      "cd": 0.10737,
+      "aoa": 3.0,
+      "accepted": null,
+      "accepted_iteration": null,
+      "feasible": null
+    },
+    {
+      "stage": "HH",
+      "design": 4,
+      "label": "Hicks–Henne DSN 004",
+      "index": 4,
+      "machfile": "mach09-opt/hh-004-mach.jpg",
+      "cpfile": "mach09-opt/hh-004-cp.jpg",
+      "ld": 7.06094,
+      "cl": 0.64385,
+      "cd": 0.09118,
+      "aoa": 3.0,
+      "accepted": null,
+      "accepted_iteration": null,
+      "feasible": null
+    },
+    {
+      "stage": "HH",
+      "design": 5,
+      "label": "Hicks–Henne DSN 005",
+      "index": 5,
+      "machfile": "mach09-opt/hh-005-mach.jpg",
+      "cpfile": "mach09-opt/hh-005-cp.jpg",
+      "ld": 8.30394,
+      "cl": 0.67117,
+      "cd": 0.08083,
+      "aoa": 3.0,
+      "accepted": null,
+      "accepted_iteration": null,
+      "feasible": null
+    },
+    {
+      "stage": "HH",
+      "design": 6,
+      "label": "Hicks–Henne DSN 006",
+      "index": 6,
+      "machfile": "mach09-opt/hh-006-mach.jpg",
+      "cpfile": "mach09-opt/hh-006-cp.jpg",
+      "ld": 7.39576,
+      "cl": 0.65016,
+      "cd": 0.08791,
+      "aoa": 3.0,
+      "accepted": null,
+      "accepted_iteration": null,
+      "feasible": null
+    },
+    {
+      "stage": "HH",
+      "design": 7,
+      "label": "Hicks–Henne DSN 007",
+      "index": 7,
+      "machfile": "mach09-opt/hh-007-mach.jpg",
+      "cpfile": "mach09-opt/hh-007-cp.jpg",
+      "ld": 7.14796,
+      "cl": 0.64553,
+      "cd": 0.09031,
+      "aoa": 3.0,
+      "accepted": null,
+      "accepted_iteration": null,
+      "feasible": null
+    },
+    {
+      "stage": "FFD",
+      "design": 1,
+      "label": "FFD DSN 001",
+      "index": 8,
+      "machfile": "mach09-opt/ffd-001-mach.jpg",
+      "cpfile": "mach09-opt/ffd-001-cp.jpg",
+      "ld": 8.30394,
+      "cl": 0.67117,
+      "cd": 0.08083,
+      "aoa": 3.0,
+      "accepted": true,
+      "accepted_iteration": 0,
+      "feasible": false
+    },
+    {
+      "stage": "FFD",
+      "design": 2,
+      "label": "FFD DSN 002",
+      "index": 9,
+      "machfile": "mach09-opt/ffd-002-mach.jpg",
+      "cpfile": "mach09-opt/ffd-002-cp.jpg",
+      "ld": 7.92426,
+      "cl": 0.65908,
+      "cd": 0.08317,
+      "aoa": 3.0001,
+      "accepted": true,
+      "accepted_iteration": 1,
+      "feasible": true
+    },
+    {
+      "stage": "FFD",
+      "design": 3,
+      "label": "FFD DSN 003",
+      "index": 10,
+      "machfile": "mach09-opt/ffd-003-mach.jpg",
+      "cpfile": "mach09-opt/ffd-003-cp.jpg",
+      "ld": 8.02733,
+      "cl": 0.66426,
+      "cd": 0.08275,
+      "aoa": 3.00111,
+      "accepted": true,
+      "accepted_iteration": 2,
+      "feasible": true
+    },
+    {
+      "stage": "FFD",
+      "design": 4,
+      "label": "FFD DSN 004",
+      "index": 11,
+      "machfile": "mach09-opt/ffd-004-mach.jpg",
+      "cpfile": "mach09-opt/ffd-004-cp.jpg",
+      "ld": 8.28209,
+      "cl": 0.68502,
+      "cd": 0.08271,
+      "aoa": 3.00635,
+      "accepted": true,
+      "accepted_iteration": 3,
+      "feasible": true
+    },
+    {
+      "stage": "FFD",
+      "design": 5,
+      "label": "FFD DSN 005",
+      "index": 12,
+      "machfile": "mach09-opt/ffd-005-mach.jpg",
+      "cpfile": "mach09-opt/ffd-005-cp.jpg",
+      "ld": 8.30798,
+      "cl": 0.68676,
+      "cd": 0.08266,
+      "aoa": 3.00667,
+      "accepted": true,
+      "accepted_iteration": 4,
+      "feasible": true
+    },
+    {
+      "stage": "FFD",
+      "design": 6,
+      "label": "FFD DSN 006",
+      "index": 13,
+      "machfile": "mach09-opt/ffd-006-mach.jpg",
+      "cpfile": "mach09-opt/ffd-006-cp.jpg",
+      "ld": 8.44098,
+      "cl": 0.6933,
+      "cd": 0.08213,
+      "aoa": 3.00713,
+      "accepted": true,
+      "accepted_iteration": 5,
+      "feasible": true
+    },
+    {
+      "stage": "FFD",
+      "design": 7,
+      "label": "FFD DSN 007",
+      "index": 14,
+      "machfile": "mach09-opt/ffd-007-mach.jpg",
+      "cpfile": "mach09-opt/ffd-007-cp.jpg",
+      "ld": 8.51851,
+      "cl": 0.72286,
+      "cd": 0.08486,
+      "aoa": 3.0065,
+      "accepted": true,
+      "accepted_iteration": 6,
+      "feasible": false
+    },
+    {
+      "stage": "FFD",
+      "design": 8,
+      "label": "FFD DSN 008",
+      "index": 15,
+      "machfile": "mach09-opt/ffd-008-mach.jpg",
+      "cpfile": "mach09-opt/ffd-008-cp.jpg",
+      "ld": 8.67779,
+      "cl": 0.71298,
+      "cd": 0.08216,
+      "aoa": 3.00525,
+      "accepted": true,
+      "accepted_iteration": 7,
+      "feasible": true
+    },
+    {
+      "stage": "FFD",
+      "design": 9,
+      "label": "FFD DSN 009",
+      "index": 16,
+      "machfile": "mach09-opt/ffd-009-mach.jpg",
+      "cpfile": "mach09-opt/ffd-009-cp.jpg",
+      "ld": 8.72594,
+      "cl": 0.70567,
+      "cd": 0.08087,
+      "aoa": 3.00315,
+      "accepted": true,
+      "accepted_iteration": 8,
+      "feasible": true
+    },
+    {
+      "stage": "FFD",
+      "design": 10,
+      "label": "FFD DSN 010",
+      "index": 17,
+      "machfile": "mach09-opt/ffd-010-mach.jpg",
+      "cpfile": "mach09-opt/ffd-010-cp.jpg",
+      "ld": 8.76517,
+      "cl": 0.70692,
+      "cd": 0.08065,
+      "aoa": 3.00144,
+      "accepted": true,
+      "accepted_iteration": 9,
+      "feasible": false
+    },
+    {
+      "stage": "FFD",
+      "design": 11,
+      "label": "FFD DSN 011",
+      "index": 18,
+      "machfile": "mach09-opt/ffd-011-mach.jpg",
+      "cpfile": "mach09-opt/ffd-011-cp.jpg",
+      "ld": 8.83182,
+      "cl": 0.71148,
+      "cd": 0.08056,
+      "aoa": 2.99766,
+      "accepted": true,
+      "accepted_iteration": 10,
+      "feasible": true
+    },
+    {
+      "stage": "FFD",
+      "design": 12,
+      "label": "FFD DSN 012",
+      "index": 19,
+      "machfile": "mach09-opt/ffd-012-mach.jpg",
+      "cpfile": "mach09-opt/ffd-012-cp.jpg",
+      "ld": 8.88469,
+      "cl": 0.71212,
+      "cd": 0.08015,
+      "aoa": 2.9932,
+      "accepted": true,
+      "accepted_iteration": 11,
+      "feasible": true
+    },
+    {
+      "stage": "FFD",
+      "design": 13,
+      "label": "FFD DSN 013",
+      "index": 20,
+      "machfile": "mach09-opt/ffd-013-mach.jpg",
+      "cpfile": "mach09-opt/ffd-013-cp.jpg",
+      "ld": 8.94689,
+      "cl": 0.71106,
+      "cd": 0.07948,
+      "aoa": 2.9894,
+      "accepted": true,
+      "accepted_iteration": 12,
+      "feasible": true
+    },
+    {
+      "stage": "FFD",
+      "design": 14,
+      "label": "FFD DSN 014",
+      "index": 21,
+      "machfile": "mach09-opt/ffd-014-mach.jpg",
+      "cpfile": "mach09-opt/ffd-014-cp.jpg",
+      "ld": 9.02561,
+      "cl": 0.70471,
+      "cd": 0.07808,
+      "aoa": 2.98171,
+      "accepted": true,
+      "accepted_iteration": 13,
+      "feasible": true
+    },
+    {
+      "stage": "FFD",
+      "design": 15,
+      "label": "FFD DSN 015",
+      "index": 22,
+      "machfile": "mach09-opt/ffd-015-mach.jpg",
+      "cpfile": "mach09-opt/ffd-015-cp.jpg",
+      "ld": 9.06948,
+      "cl": 0.70076,
+      "cd": 0.07727,
+      "aoa": 2.97878,
+      "accepted": true,
+      "accepted_iteration": 14,
+      "feasible": true
+    },
+    {
+      "stage": "FFD",
+      "design": 16,
+      "label": "FFD DSN 016",
+      "index": 23,
+      "machfile": "mach09-opt/ffd-016-mach.jpg",
+      "cpfile": "mach09-opt/ffd-016-cp.jpg",
+      "ld": 9.10646,
+      "cl": 0.69713,
+      "cd": 0.07655,
+      "aoa": 2.97425,
+      "accepted": true,
+      "accepted_iteration": 15,
+      "feasible": true
+    },
+    {
+      "stage": "FFD",
+      "design": 17,
+      "label": "FFD DSN 017",
+      "index": 24,
+      "machfile": "mach09-opt/ffd-017-mach.jpg",
+      "cpfile": "mach09-opt/ffd-017-cp.jpg",
+      "ld": 9.15324,
+      "cl": 0.69388,
+      "cd": 0.07581,
+      "aoa": 2.96953,
+      "accepted": true,
+      "accepted_iteration": 16,
+      "feasible": true
+    },
+    {
+      "stage": "FFD",
+      "design": 18,
+      "label": "FFD DSN 018",
+      "index": 25,
+      "machfile": "mach09-opt/ffd-018-mach.jpg",
+      "cpfile": "mach09-opt/ffd-018-cp.jpg",
+      "ld": 9.22608,
+      "cl": 0.69092,
+      "cd": 0.07489,
+      "aoa": 2.95944,
+      "accepted": true,
+      "accepted_iteration": 17,
+      "feasible": true
+    },
+    {
+      "stage": "FFD",
+      "design": 19,
+      "label": "FFD DSN 019",
+      "index": 26,
+      "machfile": "mach09-opt/ffd-019-mach.jpg",
+      "cpfile": "mach09-opt/ffd-019-cp.jpg",
+      "ld": 9.28784,
+      "cl": 0.69181,
+      "cd": 0.07449,
+      "aoa": 2.94632,
+      "accepted": true,
+      "accepted_iteration": 18,
+      "feasible": false
+    },
+    {
+      "stage": "FFD",
+      "design": 20,
+      "label": "FFD DSN 020",
+      "index": 27,
+      "machfile": "mach09-opt/ffd-020-mach.jpg",
+      "cpfile": "mach09-opt/ffd-020-cp.jpg",
+      "ld": 9.31346,
+      "cl": 0.69147,
+      "cd": 0.07424,
+      "aoa": 2.94677,
+      "accepted": true,
+      "accepted_iteration": 19,
+      "feasible": true
+    },
+    {
+      "stage": "FFD",
+      "design": 21,
+      "label": "FFD DSN 021",
+      "index": 28,
+      "machfile": "mach09-opt/ffd-021-mach.jpg",
+      "cpfile": "mach09-opt/ffd-021-cp.jpg",
+      "ld": 9.32444,
+      "cl": 0.69191,
+      "cd": 0.0742,
+      "aoa": 2.94617,
+      "accepted": true,
+      "accepted_iteration": 20,
+      "feasible": true
+    },
+    {
+      "stage": "FFD",
+      "design": 22,
+      "label": "FFD DSN 022",
+      "index": 29,
+      "machfile": "mach09-opt/ffd-022-mach.jpg",
+      "cpfile": "mach09-opt/ffd-022-cp.jpg",
+      "ld": 9.33789,
+      "cl": 0.69154,
+      "cd": 0.07406,
+      "aoa": 2.94452,
+      "accepted": true,
+      "accepted_iteration": 21,
+      "feasible": true
+    },
+    {
+      "stage": "FFD",
+      "design": 23,
+      "label": "FFD DSN 023",
+      "index": 30,
+      "machfile": "mach09-opt/ffd-023-mach.jpg",
+      "cpfile": "mach09-opt/ffd-023-cp.jpg",
+      "ld": 9.39743,
+      "cl": 0.69043,
+      "cd": 0.07347,
+      "aoa": 2.94034,
+      "accepted": true,
+      "accepted_iteration": 22,
+      "feasible": true
+    },
+    {
+      "stage": "FFD",
+      "design": 24,
+      "label": "FFD DSN 024",
+      "index": 31,
+      "machfile": "mach09-opt/ffd-024-mach.jpg",
+      "cpfile": "mach09-opt/ffd-024-cp.jpg",
+      "ld": 9.45113,
+      "cl": 0.68754,
+      "cd": 0.07275,
+      "aoa": 2.92898,
+      "accepted": true,
+      "accepted_iteration": 23,
+      "feasible": true
+    },
+    {
+      "stage": "FFD",
+      "design": 25,
+      "label": "FFD DSN 025",
+      "index": 32,
+      "machfile": "mach09-opt/ffd-025-mach.jpg",
+      "cpfile": "mach09-opt/ffd-025-cp.jpg",
+      "ld": 9.48608,
+      "cl": 0.68553,
+      "cd": 0.07227,
+      "aoa": 2.90856,
+      "accepted": true,
+      "accepted_iteration": 24,
+      "feasible": true
+    },
+    {
+      "stage": "FFD",
+      "design": 26,
+      "label": "FFD DSN 026",
+      "index": 33,
+      "machfile": "mach09-opt/ffd-026-mach.jpg",
+      "cpfile": "mach09-opt/ffd-026-cp.jpg",
+      "ld": 9.46412,
+      "cl": 0.68257,
+      "cd": 0.07212,
+      "aoa": 2.89595,
+      "accepted": true,
+      "accepted_iteration": 25,
+      "feasible": true
+    },
+    {
+      "stage": "FFD",
+      "design": 27,
+      "label": "FFD DSN 027",
+      "index": 34,
+      "machfile": "mach09-opt/ffd-027-mach.jpg",
+      "cpfile": "mach09-opt/ffd-027-cp.jpg",
+      "ld": 9.4855,
+      "cl": 0.68476,
+      "cd": 0.07219,
+      "aoa": 2.90519,
+      "accepted": false,
+      "accepted_iteration": null,
+      "feasible": true
+    },
+    {
+      "stage": "FFD",
+      "design": 28,
+      "label": "FFD DSN 028",
+      "index": 35,
+      "machfile": "mach09-opt/ffd-028-mach.jpg",
+      "cpfile": "mach09-opt/ffd-028-cp.jpg",
+      "ld": 9.48681,
+      "cl": 0.68522,
+      "cd": 0.07223,
+      "aoa": 2.90701,
+      "accepted": false,
+      "accepted_iteration": null,
+      "feasible": true
+    },
+    {
+      "stage": "FFD",
+      "design": 29,
+      "label": "FFD DSN 029",
+      "index": 36,
+      "machfile": "mach09-opt/ffd-029-mach.jpg",
+      "cpfile": "mach09-opt/ffd-029-cp.jpg",
+      "ld": 9.4937,
+      "cl": 0.68418,
+      "cd": 0.07207,
+      "aoa": 2.90781,
+      "accepted": true,
+      "accepted_iteration": 26,
+      "feasible": true
+    },
+    {
+      "stage": "FFD",
+      "design": 30,
+      "label": "FFD DSN 030",
+      "index": 37,
+      "machfile": "mach09-opt/ffd-030-mach.jpg",
+      "cpfile": "mach09-opt/ffd-030-cp.jpg",
+      "ld": 9.51308,
+      "cl": 0.67964,
+      "cd": 0.07144,
+      "aoa": 2.90514,
+      "accepted": true,
+      "accepted_iteration": 27,
+      "feasible": true
+    },
+    {
+      "stage": "FFD",
+      "design": 31,
+      "label": "FFD DSN 031",
+      "index": 38,
+      "machfile": "mach09-opt/ffd-031-mach.jpg",
+      "cpfile": "mach09-opt/ffd-031-cp.jpg",
+      "ld": 9.54137,
+      "cl": 0.67187,
+      "cd": 0.07042,
+      "aoa": 2.8963,
+      "accepted": true,
+      "accepted_iteration": 28,
+      "feasible": false
+    },
+    {
+      "stage": "FFD",
+      "design": 32,
+      "label": "FFD DSN 032",
+      "index": 39,
+      "machfile": "mach09-opt/ffd-032-mach.jpg",
+      "cpfile": "mach09-opt/ffd-032-cp.jpg",
+      "ld": 9.56996,
+      "cl": 0.66129,
+      "cd": 0.0691,
+      "aoa": 2.87982,
+      "accepted": true,
+      "accepted_iteration": 29,
+      "feasible": false
+    },
+    {
+      "stage": "FFD",
+      "design": 33,
+      "label": "FFD DSN 033",
+      "index": 40,
+      "machfile": "mach09-opt/ffd-033-mach.jpg",
+      "cpfile": "mach09-opt/ffd-033-cp.jpg",
+      "ld": 9.58484,
+      "cl": 0.65522,
+      "cd": 0.06836,
+      "aoa": 2.86715,
+      "accepted": true,
+      "accepted_iteration": 30,
+      "feasible": true
+    },
+    {
+      "stage": "FFD",
+      "design": 34,
+      "label": "FFD DSN 034",
+      "index": 41,
+      "machfile": "mach09-opt/ffd-034-mach.jpg",
+      "cpfile": "mach09-opt/ffd-034-cp.jpg",
+      "ld": 9.60373,
+      "cl": 0.64714,
+      "cd": 0.06738,
+      "aoa": 2.84481,
+      "accepted": true,
+      "accepted_iteration": 31,
+      "feasible": true
+    },
+    {
+      "stage": "FFD",
+      "design": 35,
+      "label": "FFD DSN 035",
+      "index": 42,
+      "machfile": "mach09-opt/ffd-035-mach.jpg",
+      "cpfile": "mach09-opt/ffd-035-cp.jpg",
+      "ld": 9.61584,
+      "cl": 0.64882,
+      "cd": 0.06747,
+      "aoa": 2.8437,
+      "accepted": true,
+      "accepted_iteration": 32,
+      "feasible": true
+    },
+    {
+      "stage": "FFD",
+      "design": 36,
+      "label": "FFD DSN 036",
+      "index": 43,
+      "machfile": "mach09-opt/ffd-036-mach.jpg",
+      "cpfile": "mach09-opt/ffd-036-cp.jpg",
+      "ld": 9.55642,
+      "cl": 0.64697,
+      "cd": 0.0677,
+      "aoa": 2.8149,
+      "accepted": true,
+      "accepted_iteration": 33,
+      "feasible": true
+    },
+    {
+      "stage": "FFD",
+      "design": 37,
+      "label": "FFD DSN 037",
+      "index": 44,
+      "machfile": "mach09-opt/ffd-037-mach.jpg",
+      "cpfile": "mach09-opt/ffd-037-cp.jpg",
+      "ld": 9.62548,
+      "cl": 0.64847,
+      "cd": 0.06737,
+      "aoa": 2.83535,
+      "accepted": false,
+      "accepted_iteration": null,
+      "feasible": true
+    },
+    {
+      "stage": "FFD",
+      "design": 38,
+      "label": "FFD DSN 038",
+      "index": 45,
+      "machfile": "mach09-opt/ffd-038-mach.jpg",
+      "cpfile": "mach09-opt/ffd-038-cp.jpg",
+      "ld": 9.63075,
+      "cl": 0.64904,
+      "cd": 0.06739,
+      "aoa": 2.83767,
+      "accepted": true,
+      "accepted_iteration": 34,
+      "feasible": true
+    }
+  ],
+  "best": {
+    "stage": "FFD",
+    "design": 38,
+    "label": "FFD DSN 038",
+    "index": 45,
+    "machfile": "mach09-opt/ffd-038-mach.jpg",
+    "cpfile": "mach09-opt/ffd-038-cp.jpg",
+    "ld": 9.63075,
+    "cl": 0.64904,
+    "cd": 0.06739,
+    "aoa": 2.83767,
+    "accepted": true,
+    "accepted_iteration": 34,
+    "feasible": true
+  },
+  "missing": [
+    "HH 008"
+  ],
+  "mach_max": 1.8,
+  "cp_min": -1.209083080291748,
+  "cp_max": 1.2007782459259033
+}</script>
+  <script>
+  (function(){
+    const data=JSON.parse(document.getElementById('mach09-data').textContent);
+    const cases=data.cases, best=data.best.index-1;
+    const slider=document.getElementById('mach09-slider'), strip=document.getElementById('mach09-strip'), label=document.getElementById('mach09-label'), ld=document.getElementById('mach09-ld'), forces=document.getElementById('mach09-forces'), status=document.getElementById('mach09-status'), prev=document.getElementById('mach09-prev'), next=document.getElementById('mach09-next');
+    const mach=document.getElementById('mach09-mach-img'), cp=document.getElementById('mach09-cp-img'), ml=document.getElementById('mach09-mach-link'), pl=document.getElementById('mach09-cp-link');
+    const buttons=cases.map((entry,i)=>{
+      const b=document.createElement('button');b.type='button';b.className='mach09-design '+(entry.stage==='HH'?'mach09-hh':'mach09-ffd');b.dataset.index=i;b.setAttribute('aria-pressed','false');
+      const title=document.createElement('b');title.textContent=entry.stage+' '+String(entry.design).padStart(3,'0');const value=document.createElement('small');value.textContent=entry.ld.toFixed(3);b.append(title,value);b.setAttribute('aria-label',entry.label+', lift to drag '+entry.ld.toFixed(3));b.addEventListener('click',()=>select(i,true));strip.append(b);return b;
+    });
+    function select(i,scroll){
+      i=Math.max(0,Math.min(cases.length-1,i));const e=cases[i];slider.value=i;slider.setAttribute('aria-valuetext',e.label);label.textContent=e.label+' · '+(i+1)+' / '+cases.length;
+      ld.textContent='L/D '+e.ld.toFixed(3);forces.textContent='CL '+e.cl.toFixed(4)+' · CD '+e.cd.toFixed(5)+' · AoA '+e.aoa.toFixed(3)+'°';
+      status.textContent=e.stage==='HH'?'Hicks–Henne saved evaluation':(e.design===1?'FFD baseline from HH 005':(e.accepted?'Accepted step '+e.accepted_iteration:'Trial evaluation')+(e.feasible?' · feasible':' · below thickness constraint'));
+      mach.src=e.machfile;mach.alt='Mach contour for '+e.label;ml.href=e.machfile;cp.src=e.cpfile;cp.alt='Surface pressure coefficient for '+e.label;pl.href=e.cpfile;
+      buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));prev.disabled=i===0;next.disabled=i===cases.length-1;
+      if(scroll){const b=buttons[i];strip.scrollLeft=b.offsetLeft-strip.offsetLeft-(strip.clientWidth-b.offsetWidth)/2;}
+    }
+    slider.addEventListener('input',()=>select(Number(slider.value),true));
+    slider.addEventListener('change',()=>select(Number(slider.value),true));
+    prev.addEventListener('click',()=>select(Number(slider.value)-1,true));next.addEventListener('click',()=>select(Number(slider.value)+1,true));
+    document.getElementById('mach09-start').addEventListener('click',()=>select(0,true));document.getElementById('mach09-best').addEventListener('click',()=>select(best,true));select(best,true);
+  })();
+  </script>
+</article>
 <article class="feature" id="wing-ffd">
 <div class="feature-image"><img src="wing-ffd.png" alt="Swept wing with embedded free-form deformation control points and symmetry plane"><span>SU2 · FFD SETUP</span></div>
 <div class="feature-content"><div class="tags"><span>Adjoint</span><span>Mesh deformation</span><span>Verified workflow</span></div><h3>Fixed-lift transonic wing optimization</h3><p>A parametrized swept-wing study combining free-form deformation, direct CFD, discrete-adjoint sensitivities and constrained optimization. Independent central differences were used to check one projected gradient.</p>

@@ -89,3 +89,36 @@ a.case-link{display:inline-block;font-weight:650;text-decoration:underline;text-
 .spear-slide .spear-hero-pair figcaption{flex:0 0 auto;background:#fff;color:#555;font-size:11px;line-height:1.2;text-align:center;padding:3px 4px}
 @media(max-width:600px){.spear-slide .spear-hero-pair{padding:5px;gap:3px}.spear-slide .spear-hero-pair figcaption{font-size:9px}}
 @media(max-width:600px){.slider-controls{flex-wrap:nowrap;gap:6px}.slider-controls>button{padding:6px 8px;font-size:13px;white-space:nowrap}.slider-controls .slide-status{font-size:10px;white-space:nowrap}.slider-dots{gap:4px;flex-shrink:0}.slider-dots button{width:8px;height:8px;padding:0}}
+
+/* Mach 0.9 interactive optimization timeline. */
+.mach09-card{margin-bottom:24px;overflow:hidden}
+.mach09-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #ddd;margin-top:18px}
+.mach09-summary>div{padding:12px;border-right:1px solid #ddd;display:flex;flex-direction:column;gap:2px}
+.mach09-summary>div:last-child{border-right:0}
+.mach09-summary small,.mach09-caption{font-size:10px;font-weight:700;letter-spacing:.08em;color:#666}
+.mach09-summary strong{font-size:clamp(22px,3vw,35px);line-height:1.1;letter-spacing:-.04em}
+.mach09-summary span,.mach09-range-ends,.mach09-live span{font-size:12px;color:#555}
+.mach09-best{background:#f0f5f8}
+.mach09-explorer{padding:0 19px 8px}
+.mach09-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.mach09-controls output{display:block;font-size:17px;font-weight:750;font-variant-numeric:tabular-nums}
+.mach09-actions{display:flex;gap:5px;flex-wrap:wrap}
+.mach09-actions button,.mach09-design{cursor:pointer;color:#222;background:#fff;border:1px solid #bbb;border-radius:3px;padding:6px 9px;font:inherit}
+.mach09-actions button:disabled{opacity:.35;cursor:default}
+#mach09-slider{display:block;width:100%;margin:10px 0;accent-color:#222}
+.mach09-range-ends{display:flex;justify-content:space-between;gap:8px}
+.mach09-strip{display:flex;gap:7px;position:relative;overflow-x:auto;overscroll-behavior-x:contain;padding:10px 0;scrollbar-width:thin}
+.mach09-design{flex:0 0 auto;min-width:86px;text-align:left;padding:8px 10px;line-height:1.25}
+.mach09-design b,.mach09-design small{display:block}
+.mach09-design b{font-size:12px;white-space:nowrap}.mach09-design small{font-size:12px;color:#555}
+.mach09-design.mach09-ffd{border-color:#99b3c6}
+.mach09-design[aria-pressed="true"]{background:#172b3b;color:#fff;border-color:#172b3b}
+.mach09-design[aria-pressed="true"] small{color:#d4e4ee}
+.mach09-live{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;border-block:1px solid #ddd;padding:9px 0;margin-top:4px}
+.mach09-live strong{font-size:18px;white-space:nowrap}
+.mach09-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:10px}
+.mach09-panels figure,.mach09-efficiency{background:#fff;border:1px solid #ddd}
+.mach09-panels img,.mach09-efficiency img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
+.mach09-panels figcaption,.mach09-efficiency figcaption{font-size:11px;color:#555;padding:7px}
+.mach09-efficiency{max-width:900px;margin:12px auto 0}
+@media(max-width:650px){.mach09-explorer{padding:0 12px 5px}.mach09-summary>div{padding:8px 6px}.mach09-summary small{font-size:8px;letter-spacing:0}.mach09-summary strong{font-size:21px}.mach09-summary span{font-size:10px}.mach09-panels{grid-template-columns:1fr}.mach09-range-ends{font-size:10px}.mach09-actions button{font-size:13px}.mach09-controls output{font-size:15px}}
