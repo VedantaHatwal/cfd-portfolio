@@ -124,3 +124,13 @@ a.case-link{display:inline-block;font-weight:650;text-decoration:underline;text-
 @media(max-width:650px){.mach09-explorer{padding:0 12px 5px}.mach09-summary>div{padding:8px 6px}.mach09-summary small{font-size:8px;letter-spacing:0}.mach09-summary strong{font-size:21px}.mach09-summary span{font-size:10px}.mach09-panels{grid-template-columns:1fr}.mach09-range-ends{font-size:10px}.mach09-actions button{font-size:13px}.mach09-controls output{font-size:15px}}
 /* Compact incompressible dynamic-stall study */
 .stall-inc-card{grid-column:1/-1}.stall-inc-card .card-body{padding-bottom:12px}.stall-inc-figures{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px;padding:0 20px 8px;align-items:start}.stall-inc-figures figure{margin:0;min-width:0;border:1px solid #ddd;background:#fff}.stall-inc-figures figure a{display:block}.stall-inc-figures figure img{display:block;width:100%;height:auto!important;max-height:none!important;object-fit:contain}.stall-inc-figures figure video{display:block;width:100%;aspect-ratio:1200/630;background:#fff}.stall-inc-figures figcaption{font-size:11px;padding:6px 9px}.stall-inc-card .stall-inc-note{padding-top:0;padding-bottom:10px}.stall-inc-note .note{margin:0}@media(max-width:750px){.stall-inc-figures{grid-template-columns:1fr;padding:0 10px 8px;gap:8px}}
+
+/* Interactive airfoil design playback */
+#mach09-play{background:#172b3b;color:#fff;border-color:#172b3b;min-width:92px;font-weight:700}
+#mach09-play[aria-pressed="true"]{background:#245d86;border-color:#245d86}
+.mach09-chart-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline;padding:12px 14px 3px;font-size:13px}
+.mach09-chart-head span{font-size:12px;color:#ad622b;font-weight:700}
+#mach09-chart{display:block;width:100%;height:224px;cursor:crosshair}
+.mach09-chart-text{font:11px system-ui,sans-serif;fill:#4b5563}
+.mach09-efficiency figcaption a{color:#245d86;font-weight:650;white-space:nowrap}
+@media(max-width:650px){.mach09-chart-head{padding:8px 9px 2px;font-size:12px}.mach09-chart-head span{font-size:11px}#mach09-play{min-width:80px}}

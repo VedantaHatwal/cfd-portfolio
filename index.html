@@ -22,51 +22,40 @@
 <div class="case-group" id="simulation"><div class="group-heading"><span>01.1</span><h3>Flight dynamics &amp; unsteady flow</h3></div>
 <article class="feature" id="spear-simulator"><div class="feature-image" style="flex-direction:column;justify-content:center;gap:10px;padding:10px"><figure style="width:100%"><a href="spear-v5-cp-mach170.jpg" style="display:block;width:100%"><img src="spear-v5-cp-mach170.jpg" alt="High-contrast surface pressure coefficient on the earlier Spear V5 geometry at Mach 1.70" loading="lazy" width="1421" height="638" style="height:auto"></a><figcaption style="padding:5px 7px;color:#555;font-size:12px">Surface pressure visualization &middot; earlier V5 geometry, Mach 1.70 (separate CFD case).</figcaption></figure><figure style="width:100%"><a href="spear-mach-sweep.png" style="display:block;width:100%"><img src="spear-mach-sweep.png" alt="Archived SU2 Mach sweep for the simulator modeling exercise" loading="lazy"></a><figcaption style="padding:5px 7px;color:#555;font-size:12px">Spear Candidate Mach sweep &middot; archived iteration-limited results.</figcaption></figure></div><div class="feature-content"><div class="tags"><span>SU2</span><span>OpenFOAM</span><span>JSBSim</span></div><h3>Spear &middot; flight-modeling exercise</h3><p>A personal simulator-modeling exercise combining multiple numerical methods and an integrated FlightGear flight model.</p><div class="workflow-row"><div><b>SU2</b>Mach-number sweep.</div><div><b>OpenFOAM</b>Static stability sweeps and separate rotational damping studies.</div><div><b>FlightGear</b>JSBSim aerodynamic model integration.</div></div><p>MachLine and genetic-algorithm studies formed another part of the earlier design exploration.</p><p><a href="#spear-static-stability" class="case-link">View the archived stability figures &rarr;</a> &nbsp; <a href="#rotational-flatplate" class="case-link">Rotational-flow benchmark &rarr;</a></p><p class="note">Numerical simulator research; not a validated physical aircraft.</p></div></article>
 <article class="card" id="spear-static-stability" style="margin-bottom:24px"><div class="card-body"><div class="tags"><span>OpenFOAM</span><span>Static stability</span><span>Archived results</span></div><h3>Static stability and pitching-moment studies</h3><p>Original project plots supplied by the author for the &minus;5&deg;, 0&deg;, and +5&deg; angle-of-attack and sideslip cases. The two figures present the same nine-point campaign from different directions; they are distinct from the SU2 Mach sweep.</p></div><div class="spear-figure-grid"><figure><a href="spear-static-alpha.png"><img src="spear-static-alpha.png" alt="Original saved force and moment coefficient plots grouped by sideslip angle" loading="lazy" style="width:100%;height:auto;max-height:none"></a><figcaption>Static stability &middot; angle-of-attack sweeps</figcaption></figure><figure><a href="spear-static-beta.png"><img src="spear-static-beta.png" alt="Original saved force and moment coefficient plots grouped by angle of attack" loading="lazy" style="width:100%;height:auto;max-height:none"></a><figcaption>Static stability &middot; sideslip sweeps</figcaption></figure><figure><a href="spear-pitching-moment-archived.png"><img src="spear-pitching-moment-archived.png" alt="Archived OpenFOAM odd-symmetric static pitching-moment graph" loading="lazy" style="width:100%;height:auto;max-height:none"></a><figcaption>Archived nonlinear pitching-moment curve; the saved plot does not explicitly identify a neutral-point reference.</figcaption></figure></div><div class="card-body"><p class="note">The plots are preserved as recorded. No new coefficient extraction, reference-point correction or validation is claimed.</p></div></article>
-<article class="feature rv7-engineering" id="rv7-simulation"><div class="feature-content"><div class="tags"><span>AeroSandbox</span><span>VLM</span><span>JSBSim</span></div><h3>RV-7 &middot; vortex lattice analysis</h3><p>Aerodynamic modeling of two custom civilian simulator variants. Stability derivatives were also calculated using AeroSandbox's vortex lattice method for flight-model integration.</p><div class="fact"><strong>2,560 panels</strong> &middot; 16 chordwise &middot; 5&deg; incidence, 50 m/s</div><p>Medium-to-fine lift difference: 0.11%. The visualization shows the computed induced circulation near the wingtip.</p><p class="note">Inviscid fixed-wake analysis; viscous vortex-core roll-up and separated flow are not resolved.</p></div><div class="feature-image"><a href="rv7-vlm-streamlines-refined.png" style="display:block;width:100%"><img src="rv7-vlm-streamlines-refined.png" alt="Refined civilian RV-7 vortex lattice and induced crossflow near the wingtip" loading="lazy"></a></div></article>
-<div class="cards">
-<article class="card" id="flight-mechanics-background" style="grid-column:1/-1"><div class="card-body"><div class="tags"><span>Flight mechanics</span><span>Moment references</span><span>Flow physics</span></div><h3>Neutral point, moments and high-incidence flow</h3>
-<div class="workflow-row"><div><b>Neutral point</b><span class="mechanics-equation">(&part;C<sub>m</sub>/&part;&alpha;)<sub>NP</sub> = 0</span>The neutral point is defined by vanishing local static pitch sensitivity at a specified operating condition. It need not be the point of zero pitching moment.</div><div><b>Moment reference</b><span class="mechanics-equation">C<sub>m</sub>(&alpha;) &ne; C<sub>m&alpha;</sub></span>A pitching-moment coefficient is distinct from its local slope with angle of attack. Changing the reference point changes the moment through the force's lever arm. Nonlinear moments can remain even when the local slope vanishes.</div><div><b>Vortex breakdown</b>At elevated incidence, organized vortical flow can break down and redistribute pressure and aerodynamic loads. A nonlinear moment curve alone cannot establish when or whether this mechanism occurs.</div></div><p class="note">General aerodynamic concepts; the simulator study is exploratory and the underlying reference-point calculation and vortex interpretation are not independently validated here.</p></div></article>
-<article class="card" id="rotational-flatplate"><figure><img src="rotational-flow.png" alt="Sampled velocity magnitude and streamlines in rotating inflow around a flat plate"><figcaption>Sampled OpenFOAM velocity, SIMPLE iteration 100</figcaption></figure><div class="card-body"><div class="tags"><span>OpenFOAM</span><span>Rotational flow</span></div><h3>Rotational flat plate &middot; pitch damping</h3><p>A separate custom OpenFOAM steady rotational-flow experiment exploring the pitch-rate damping term C<sub>mq</sub> on a flat-plate reference geometry.</p><details><summary>Method &amp; limitations</summary><p>The plate is stationary in a rotating background flow, rather than undergoing time-resolved pitching. This is an exploratory reference calculation, not a validated damping measurement.</p></details></div></article>
-<article class="card stall-inc-card" id="dynamic-stall">
-<div class="card-body"><div class="tags"><span>SU2</span><span>INC_RANS / SST</span><span>Sliding mesh</span></div><h3>NACA 0012 &middot; Incompressible stall hysteresis</h3>
-<p>A pitching NACA 0012 cycles from 0&deg; to 30&deg; about quarter chord. Different lift on the upstroke and downstroke reveals aerodynamic hysteresis.</p>
-<div class="fact"><strong>18.06 s</strong> &middot; 10 s pitch period &middot; 0.03 s time step</div></div>
-<div class="stall-inc-figures">
-<figure class="case-video"><video controls playsinline preload="metadata" poster="su2-sliding-stall.jpg" aria-label="Incompressible SU2 NACA 0012 sliding mesh velocity animation"><source src="su2-sliding-stall.mp4" type="video/mp4">Your browser does not support MP4 video.</video><figcaption>Actual INC velocity field &middot; both mesh zones</figcaption></figure>
-<figure><a href="stall-hysteresis.png"><img src="stall-hysteresis.png" alt="Incompressible lift, drag and moment coefficients against angle of attack, colored by physical time" loading="lazy"></a><figcaption>Hysteresis: lift, drag and pitching moment &middot; select to enlarge</figcaption></figure>
-</div><div class="card-body stall-inc-note"><p class="note">Numerical results; not experimentally validated.</p></div></article>
-<article class="card" id="iddes-leading-edge" style="grid-column:1/-1"><div class="card-body"><div class="tags"><span>OpenFOAM</span><span>IDDES</span><span>ParaView</span></div><h3>Delta wing &middot; leading-edge vortices</h3><p>At incidence, flow separates along the sharp leading edges and rolls into a pair of counter-rotating vortices above the wing. The helical streamlines make the roll-up visible as the flow moves downstream.</p></div><figure><a href="iddes-leading-edge-final.png" title="Open full-resolution figure"><img src="iddes-leading-edge-final.png" alt="Saved numerical velocity field showing paired helical streamlines curling above the two leading edges of a generic triangular wing" loading="lazy" style="width:100%;height:auto;max-height:none;object-fit:contain"></a><figcaption>OpenFOAM IDDES &middot; instantaneous velocity streamlines, t = 0.12 s &middot; flow from left to right.</figcaption></figure></article>
-</div><p class="note" style="margin:0 0 24px"><a href="#forward-swept-wing" style="text-decoration:underline">View forward-swept wing aeroelasticity &rarr;</a></p>
-</div>
-<div class="case-group" id="aerodynamics"><div class="group-heading"><span>01.2</span><h3>Aerodynamics &amp; optimization</h3></div>
 <article class="card mach09-card" id="mach09-optimization">
   <div class="card-body">
     <div class="tags"><span>SU2</span><span>Discrete adjoint</span><span>Hicks&ndash;Henne &rarr; FFD</span><span>Mach 0.90</span></div>
     <h3>Transonic airfoil optimization</h3>
-    <p>Sequential inviscid aerodynamic shape optimization: Hicks&ndash;Henne first, followed by free-form deformation and joint angle-of-attack optimization.</p>
+    <p>Hicks&ndash;Henne shape optimization, followed by free-form deformation and joint angle-of-attack optimization. Explore the saved flow and surface pressure at each evaluation.</p>
     <div class="mach09-summary">
       <div><small>INITIAL DESIGN</small><strong>3.406</strong><span>Lift / drag</span></div>
       <div><small>HICKS&ndash;HENNE HANDOFF</small><strong>8.304</strong><span>DSN 005</span></div>
-      <div class="mach09-best"><small>BEST ACCEPTED FFD</small><strong>9.631</strong><span>+182.8% vs initial</span></div>
+      <div class="mach09-best"><small>BEST ACCEPTED FFD</small><strong>9.643</strong><span>+183.1% vs initial &middot; +16.1% vs handoff</span></div>
     </div>
   </div>
   <div class="mach09-explorer">
     <div class="mach09-controls">
-      <div><label for="mach09-slider" class="mach09-caption">SAVED DESIGN TIMELINE</label><output id="mach09-label" for="mach09-slider">FFD DSN 038</output></div>
-      <div class="mach09-actions"><button type="button" id="mach09-start">Start</button><button type="button" id="mach09-best">Best</button><button type="button" id="mach09-prev" aria-label="Previous saved design">&larr;</button><button type="button" id="mach09-next" aria-label="Next saved design">&rarr;</button></div>
+      <div><label for="mach09-slider" class="mach09-caption">DESIGN TIMELINE</label><output id="mach09-label" for="mach09-slider">FFD DSN 040</output></div>
+      <div class="mach09-actions"><button type="button" id="mach09-play" aria-pressed="false" aria-label="Play design timeline">&#9654; Play</button><button type="button" id="mach09-start">Start</button><button type="button" id="mach09-best">Best</button><button type="button" id="mach09-prev" aria-label="Previous saved design">&larr;</button><button type="button" id="mach09-next" aria-label="Next saved design">&rarr;</button></div>
     </div>
-    <input type="range" id="mach09-slider" min="0" max="44" value="44" step="1" aria-label="Select a saved airfoil design" aria-valuetext="FFD DSN 038">
-    <div class="mach09-range-ends"><span>Hicks&ndash;Henne</span><span>45 saved CFD evaluations</span><span>FFD</span></div>
+    <input type="range" id="mach09-slider" min="0" max="46" value="46" step="1" aria-label="Select a saved airfoil design" aria-valuetext="FFD DSN 040">
+    <div class="mach09-range-ends"><span>HH &middot; 7 designs</span><span>47 saved evaluations</span><span>FFD &middot; 40 designs</span></div>
     <div id="mach09-strip" class="mach09-strip" role="group" aria-label="Scrollable design evaluations"></div>
-    <div class="mach09-live" aria-live="polite"><strong id="mach09-ld">L/D 9.631</strong><span id="mach09-forces"></span><span id="mach09-status"></span></div>
+    <div class="mach09-live" aria-live="polite"><strong id="mach09-ld">L/D 9.643</strong><span id="mach09-forces"></span><span id="mach09-status"></span></div>
     <div class="mach09-panels">
-      <figure><a id="mach09-mach-link" href="mach09-opt/ffd-038-mach.jpg"><img id="mach09-mach-img" src="mach09-opt/ffd-038-mach.jpg" alt="Mach contour for FFD DSN 038" loading="lazy" width="747" height="408"></a><figcaption>Actual saved VTU &middot; common Mach scale 0&ndash;1.8</figcaption></figure>
-      <figure><a id="mach09-cp-link" href="mach09-opt/ffd-038-cp.jpg"><img id="mach09-cp-img" src="mach09-opt/ffd-038-cp.jpg" alt="Surface pressure coefficient for FFD DSN 038" loading="lazy" width="747" height="408"></a><figcaption>Actual surface Cp &middot; inverted axis, fixed scale</figcaption></figure>
+      <figure><a id="mach09-mach-link" href="mach09-opt/ffd-040-mach.jpg"><img id="mach09-mach-img" src="mach09-opt/ffd-040-mach.jpg" alt="Mach contour for FFD DSN 040" loading="lazy" width="747" height="408"></a><figcaption>Actual saved VTU &middot; common Mach scale 0&ndash;1.8</figcaption></figure>
+      <figure><a id="mach09-cp-link" href="mach09-opt/ffd-040-cp.jpg"><img id="mach09-cp-img" src="mach09-opt/ffd-040-cp.jpg" alt="Surface pressure coefficient for FFD DSN 040" loading="lazy" width="747" height="408"></a><figcaption>Actual surface Cp &middot; inverted axis, fixed scale</figcaption></figure>
     </div>
-    <figure class="mach09-efficiency"><a href="mach09-opt/efficiency.png"><img src="mach09-opt/efficiency.png" alt="Recorded lift-to-drag ratio for Hicks-Henne and FFD design evaluations, with trial points distinguished" loading="lazy" width="1392" height="449"></a><figcaption>Efficiency vs saved design evaluation. FFD restarted from Hicks&ndash;Henne DSN 005; open markers are unaccepted FFD trials.</figcaption></figure>
+    <figure class="mach09-efficiency">
+      <div class="mach09-chart-head"><strong>Efficiency vs design evaluation</strong><span id="mach09-chart-value">Selected L/D 9.643</span></div>
+      <svg id="mach09-chart" role="img" aria-label="Recorded lift-to-drag progression, with the selected design highlighted"></svg>
+      <noscript><img src="mach09-opt/efficiency.png" alt="Recorded lift-to-drag progression of saved evaluations"></noscript>
+      <figcaption>Open markers: unaccepted FFD trials. Select a point to inspect the corresponding design. <a href="mach09-opt/efficiency.png">Full chart &rarr;</a></figcaption>
+    </figure>
   </div>
-  <div class="card-body"><details><summary>Method &amp; limitations</summary><p>Euler / HLLC at Mach 0.90. FFD jointly optimizes shape and angle of attack with an 8% minimum thickness constraint. These are inviscid optimization results, not a validated viscous aircraft performance prediction. Hicks&ndash;Henne DSN 008 has no complete saved flow VTU and is omitted. The FFD handoff uses the original DSN 005 mesh.</p></details></div>
-  <script type="application/json" id="mach09-data">{
+  <div class="card-body"><details><summary>Method &amp; limitations</summary><p>Euler / HLLC at Mach 0.90. FFD jointly optimizes shape and angle of attack with an 8% minimum thickness constraint. These are inviscid optimization results, not a validated viscous performance prediction. Hicks&ndash;Henne DSN 008 has no complete saved flow VTU and is omitted. FFD starts from the original HH DSN 005 mesh.</p></details></div>
+  <script type="application/json" id="mach09-data">
+{
   "cases": [
     {
       "stage": "HH",
@@ -742,21 +731,51 @@
       "accepted": true,
       "accepted_iteration": 34,
       "feasible": true
+    },
+    {
+      "stage": "FFD",
+      "design": 39,
+      "label": "FFD DSN 039",
+      "index": 46,
+      "machfile": "mach09-opt/ffd-039-mach.jpg",
+      "cpfile": "mach09-opt/ffd-039-cp.jpg",
+      "ld": 9.63569,
+      "cl": 0.65211,
+      "cd": 0.06768,
+      "aoa": 2.84761,
+      "accepted": true,
+      "accepted_iteration": 35,
+      "feasible": true
+    },
+    {
+      "stage": "FFD",
+      "design": 40,
+      "label": "FFD DSN 040",
+      "index": 47,
+      "machfile": "mach09-opt/ffd-040-mach.jpg",
+      "cpfile": "mach09-opt/ffd-040-cp.jpg",
+      "ld": 9.64283,
+      "cl": 0.65194,
+      "cd": 0.06761,
+      "aoa": 2.84559,
+      "accepted": true,
+      "accepted_iteration": 36,
+      "feasible": true
     }
   ],
   "best": {
     "stage": "FFD",
-    "design": 38,
-    "label": "FFD DSN 038",
-    "index": 45,
-    "machfile": "mach09-opt/ffd-038-mach.jpg",
-    "cpfile": "mach09-opt/ffd-038-cp.jpg",
-    "ld": 9.63075,
-    "cl": 0.64904,
-    "cd": 0.06739,
-    "aoa": 2.83767,
+    "design": 40,
+    "label": "FFD DSN 040",
+    "index": 47,
+    "machfile": "mach09-opt/ffd-040-mach.jpg",
+    "cpfile": "mach09-opt/ffd-040-cp.jpg",
+    "ld": 9.64283,
+    "cl": 0.65194,
+    "cd": 0.06761,
+    "aoa": 2.84559,
     "accepted": true,
-    "accepted_iteration": 34,
+    "accepted_iteration": 36,
     "feasible": true
   },
   "missing": [
@@ -765,17 +784,59 @@
   "mach_max": 1.8,
   "cp_min": -1.209083080291748,
   "cp_max": 1.2007782459259033
-}</script>
+}
+  </script>
   <script>
   (function(){
     const data=JSON.parse(document.getElementById('mach09-data').textContent);
     const cases=data.cases, best=data.best.index-1;
-    const slider=document.getElementById('mach09-slider'), strip=document.getElementById('mach09-strip'), label=document.getElementById('mach09-label'), ld=document.getElementById('mach09-ld'), forces=document.getElementById('mach09-forces'), status=document.getElementById('mach09-status'), prev=document.getElementById('mach09-prev'), next=document.getElementById('mach09-next');
+    const slider=document.getElementById('mach09-slider'), strip=document.getElementById('mach09-strip'), label=document.getElementById('mach09-label'), ld=document.getElementById('mach09-ld'), forces=document.getElementById('mach09-forces'), status=document.getElementById('mach09-status'), prev=document.getElementById('mach09-prev'), next=document.getElementById('mach09-next'), play=document.getElementById('mach09-play');
     const mach=document.getElementById('mach09-mach-img'), cp=document.getElementById('mach09-cp-img'), ml=document.getElementById('mach09-mach-link'), pl=document.getElementById('mach09-cp-link');
+    const chart=document.getElementById('mach09-chart'), chartValue=document.getElementById('mach09-chart-value');
+    slider.max=cases.length-1;
+    let playing=false, timer=null, generation=0, chartScale=null, cursorLine=null, cursorPoint=null;
     const buttons=cases.map((entry,i)=>{
       const b=document.createElement('button');b.type='button';b.className='mach09-design '+(entry.stage==='HH'?'mach09-hh':'mach09-ffd');b.dataset.index=i;b.setAttribute('aria-pressed','false');
-      const title=document.createElement('b');title.textContent=entry.stage+' '+String(entry.design).padStart(3,'0');const value=document.createElement('small');value.textContent=entry.ld.toFixed(3);b.append(title,value);b.setAttribute('aria-label',entry.label+', lift to drag '+entry.ld.toFixed(3));b.addEventListener('click',()=>select(i,true));strip.append(b);return b;
+      const title=document.createElement('b');title.textContent=entry.stage+' '+String(entry.design).padStart(3,'0');const value=document.createElement('small');value.textContent=entry.ld.toFixed(3);b.append(title,value);b.setAttribute('aria-label',entry.label+', lift to drag '+entry.ld.toFixed(3));b.addEventListener('click',()=>manual(i));strip.append(b);return b;
     });
+    function svg(tag,attributes,text){
+      const e=document.createElementNS('http://www.w3.org/2000/svg',tag);
+      Object.entries(attributes).forEach(([k,v])=>e.setAttribute(k,v));
+      if(text!==undefined)e.textContent=text;chart.append(e);return e;
+    }
+    function drawChart(){
+      const w=Math.max(300,Math.round(chart.clientWidth)), h=224, l=38,r=w-15,t=28,b=h-35;
+      const mn=Math.floor(Math.min(...cases.map(c=>c.ld))),mx=Math.ceil(Math.max(...cases.map(c=>c.ld)));
+      const x=i=>l+(r-l)*i/(cases.length-1),y=v=>b-(b-t)*(v-mn)/(mx-mn);
+      chartScale={x,y,l,r,w};chart.setAttribute('viewBox','0 0 '+w+' '+h);chart.replaceChildren();
+      const hhCount=cases.filter(c=>c.stage==='HH').length,split=(x(hhCount-1)+x(hhCount))/2;
+      svg('rect',{x:l,y:t,width:split-l,height:b-t,fill:'#f3f3f3'});
+      svg('rect',{x:split,y:t,width:r-split,height:b-t,fill:'#eef5f9'});
+      for(let v=mn;v<=mx;v++){svg('line',{x1:l,y1:y(v),x2:r,y2:y(v),stroke:'#d8e0e5'});svg('text',{x:l-7,y:y(v)+4,'text-anchor':'end',class:'mach09-chart-text'},String(v));}
+      svg('text',{x:l,y:17,class:'mach09-chart-text','font-weight':'700'},'HH');
+      svg('text',{x:split+5,y:17,class:'mach09-chart-text','font-weight':'700'},'FFD');
+      svg('line',{x1:split,x2:split,y1:t,y2:b,stroke:'#8f9aa1','stroke-dasharray':'3 3'});
+      const ticks=[0,...[9,19,29,39].filter(i=>i<cases.length-3),cases.length-1];
+      for(const i of ticks){svg('text',{x:x(i),y:b+17,'text-anchor':'middle',class:'mach09-chart-text'},String(i+1));}
+      svg('text',{x:(l+r)/2,y:h-3,'text-anchor':'middle',class:'mach09-chart-text'},'Saved evaluation');
+      svg('text',{x:4,y:16,class:'mach09-chart-text','font-weight':'700'},'L/D');
+      for(const stage of ['HH','FFD']){
+        const selected=cases.map((e,i)=>({e,i})).filter(v=>v.e.stage===stage);
+        const color=stage==='HH'?'#444':'#245d86';
+        svg('polyline',{points:selected.map(v=>x(v.i)+','+y(v.e.ld)).join(' '),fill:'none',stroke:color,'stroke-width':2});
+        selected.forEach(v=>svg('circle',{cx:x(v.i),cy:y(v.e.ld),r:v.e.accepted===false?3.2:2.8,fill:v.e.accepted===false?'#fff':color,stroke:color,'stroke-width':1.2}));
+      }
+      cursorLine=svg('line',{stroke:'#ad622b','stroke-width':1.5,'stroke-dasharray':'4 3',y1:t,y2:b});
+      cursorPoint=svg('circle',{r:5,fill:'#fff',stroke:'#ad622b','stroke-width':2.6});
+      updateChart(Number(slider.value));
+    }
+    function updateChart(i){
+      chartValue.textContent='Selected L/D '+cases[i].ld.toFixed(3);
+      if(!chartScale||!cursorPoint)return;
+      const x=chartScale.x(i),y=chartScale.y(cases[i].ld);
+      cursorPoint.setAttribute('cx',x);cursorPoint.setAttribute('cy',y);cursorLine.setAttribute('x1',x);cursorLine.setAttribute('x2',x);
+      chart.dataset.selected=String(i);
+    }
     function select(i,scroll){
       i=Math.max(0,Math.min(cases.length-1,i));const e=cases[i];slider.value=i;slider.setAttribute('aria-valuetext',e.label);label.textContent=e.label+' · '+(i+1)+' / '+cases.length;
       ld.textContent='L/D '+e.ld.toFixed(3);forces.textContent='CL '+e.cl.toFixed(4)+' · CD '+e.cd.toFixed(5)+' · AoA '+e.aoa.toFixed(3)+'°';
@@ -783,14 +844,63 @@
       mach.src=e.machfile;mach.alt='Mach contour for '+e.label;ml.href=e.machfile;cp.src=e.cpfile;cp.alt='Surface pressure coefficient for '+e.label;pl.href=e.cpfile;
       buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));prev.disabled=i===0;next.disabled=i===cases.length-1;
       if(scroll){const b=buttons[i];strip.scrollLeft=b.offsetLeft-strip.offsetLeft-(strip.clientWidth-b.offsetWidth)/2;}
+      updateChart(i);
     }
-    slider.addEventListener('input',()=>select(Number(slider.value),true));
-    slider.addEventListener('change',()=>select(Number(slider.value),true));
-    prev.addEventListener('click',()=>select(Number(slider.value)-1,true));next.addEventListener('click',()=>select(Number(slider.value)+1,true));
-    document.getElementById('mach09-start').addEventListener('click',()=>select(0,true));document.getElementById('mach09-best').addEventListener('click',()=>select(best,true));select(best,true);
+    function stop(){
+      playing=false;generation++;clearTimeout(timer);play.textContent='▶ Play';play.setAttribute('aria-pressed','false');play.setAttribute('aria-label','Play design timeline');
+    }
+    function manual(i){stop();select(i,true);}
+    function preload(url){return new Promise((resolve,reject)=>{const im=new Image();im.onload=resolve;im.onerror=reject;im.src=url;});}
+    function schedule(token){
+      timer=setTimeout(async()=>{
+        if(!playing||token!==generation)return;
+        const n=Number(slider.value)+1;
+        if(n>=cases.length){stop();return;}
+        try{await Promise.all([preload(cases[n].machfile),preload(cases[n].cpfile)]);}catch(e){stop();return;}
+        if(!playing||token!==generation)return;
+        select(n,true);
+        if(n===cases.length-1)stop();else schedule(token);
+      },450);
+    }
+    play.addEventListener('click',()=>{
+      if(playing){stop();return;}
+      playing=true;generation++;play.textContent='Ⅱ Pause';play.setAttribute('aria-pressed','true');play.setAttribute('aria-label','Pause design timeline');
+      if(Number(slider.value)===cases.length-1)select(0,true);
+      schedule(generation);
+    });
+    slider.addEventListener('input',()=>manual(Number(slider.value)));
+    slider.addEventListener('change',()=>manual(Number(slider.value)));
+    prev.addEventListener('click',()=>manual(Number(slider.value)-1));next.addEventListener('click',()=>manual(Number(slider.value)+1));
+    document.getElementById('mach09-start').addEventListener('click',()=>manual(0));document.getElementById('mach09-best').addEventListener('click',()=>manual(best));
+    chart.addEventListener('click',event=>{
+      if(!chartScale)return;
+      const box=chart.getBoundingClientRect(),px=(event.clientX-box.left)*chartScale.w/box.width;
+      const i=Math.round((px-chartScale.l)/(chartScale.r-chartScale.l)*(cases.length-1));manual(i);
+    });
+    document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stop();});
+    select(best,true);drawChart();
+    new ResizeObserver(drawChart).observe(chart);
   })();
   </script>
 </article>
+<article class="feature rv7-engineering" id="rv7-simulation"><div class="feature-content"><div class="tags"><span>AeroSandbox</span><span>VLM</span><span>JSBSim</span></div><h3>RV-7 &middot; vortex lattice analysis</h3><p>Aerodynamic modeling of two custom civilian simulator variants. Stability derivatives were also calculated using AeroSandbox's vortex lattice method for flight-model integration.</p><div class="fact"><strong>2,560 panels</strong> &middot; 16 chordwise &middot; 5&deg; incidence, 50 m/s</div><p>Medium-to-fine lift difference: 0.11%. The visualization shows the computed induced circulation near the wingtip.</p><p class="note">Inviscid fixed-wake analysis; viscous vortex-core roll-up and separated flow are not resolved.</p></div><div class="feature-image"><a href="rv7-vlm-streamlines-refined.png" style="display:block;width:100%"><img src="rv7-vlm-streamlines-refined.png" alt="Refined civilian RV-7 vortex lattice and induced crossflow near the wingtip" loading="lazy"></a></div></article>
+<div class="cards">
+<article class="card" id="flight-mechanics-background" style="grid-column:1/-1"><div class="card-body"><div class="tags"><span>Flight mechanics</span><span>Moment references</span><span>Flow physics</span></div><h3>Neutral point, moments and high-incidence flow</h3>
+<div class="workflow-row"><div><b>Neutral point</b><span class="mechanics-equation">(&part;C<sub>m</sub>/&part;&alpha;)<sub>NP</sub> = 0</span>The neutral point is defined by vanishing local static pitch sensitivity at a specified operating condition. It need not be the point of zero pitching moment.</div><div><b>Moment reference</b><span class="mechanics-equation">C<sub>m</sub>(&alpha;) &ne; C<sub>m&alpha;</sub></span>A pitching-moment coefficient is distinct from its local slope with angle of attack. Changing the reference point changes the moment through the force's lever arm. Nonlinear moments can remain even when the local slope vanishes.</div><div><b>Vortex breakdown</b>At elevated incidence, organized vortical flow can break down and redistribute pressure and aerodynamic loads. A nonlinear moment curve alone cannot establish when or whether this mechanism occurs.</div></div><p class="note">General aerodynamic concepts; the simulator study is exploratory and the underlying reference-point calculation and vortex interpretation are not independently validated here.</p></div></article>
+<article class="card" id="rotational-flatplate"><figure><img src="rotational-flow.png" alt="Sampled velocity magnitude and streamlines in rotating inflow around a flat plate"><figcaption>Sampled OpenFOAM velocity, SIMPLE iteration 100</figcaption></figure><div class="card-body"><div class="tags"><span>OpenFOAM</span><span>Rotational flow</span></div><h3>Rotational flat plate &middot; pitch damping</h3><p>A separate custom OpenFOAM steady rotational-flow experiment exploring the pitch-rate damping term C<sub>mq</sub> on a flat-plate reference geometry.</p><details><summary>Method &amp; limitations</summary><p>The plate is stationary in a rotating background flow, rather than undergoing time-resolved pitching. This is an exploratory reference calculation, not a validated damping measurement.</p></details></div></article>
+<article class="card stall-inc-card" id="dynamic-stall">
+<div class="card-body"><div class="tags"><span>SU2</span><span>INC_RANS / SST</span><span>Sliding mesh</span></div><h3>NACA 0012 &middot; Incompressible stall hysteresis</h3>
+<p>A pitching NACA 0012 cycles from 0&deg; to 30&deg; about quarter chord. Different lift on the upstroke and downstroke reveals aerodynamic hysteresis.</p>
+<div class="fact"><strong>18.06 s</strong> &middot; 10 s pitch period &middot; 0.03 s time step</div></div>
+<div class="stall-inc-figures">
+<figure class="case-video"><video controls playsinline preload="metadata" poster="su2-sliding-stall.jpg" aria-label="Incompressible SU2 NACA 0012 sliding mesh velocity animation"><source src="su2-sliding-stall.mp4" type="video/mp4">Your browser does not support MP4 video.</video><figcaption>Actual INC velocity field &middot; both mesh zones</figcaption></figure>
+<figure><a href="stall-hysteresis.png"><img src="stall-hysteresis.png" alt="Incompressible lift, drag and moment coefficients against angle of attack, colored by physical time" loading="lazy"></a><figcaption>Hysteresis: lift, drag and pitching moment &middot; select to enlarge</figcaption></figure>
+</div><div class="card-body stall-inc-note"><p class="note">Numerical results; not experimentally validated.</p></div></article>
+<article class="card" id="iddes-leading-edge" style="grid-column:1/-1"><div class="card-body"><div class="tags"><span>OpenFOAM</span><span>IDDES</span><span>ParaView</span></div><h3>Delta wing &middot; leading-edge vortices</h3><p>At incidence, flow separates along the sharp leading edges and rolls into a pair of counter-rotating vortices above the wing. The helical streamlines make the roll-up visible as the flow moves downstream.</p></div><figure><a href="iddes-leading-edge-final.png" title="Open full-resolution figure"><img src="iddes-leading-edge-final.png" alt="Saved numerical velocity field showing paired helical streamlines curling above the two leading edges of a generic triangular wing" loading="lazy" style="width:100%;height:auto;max-height:none;object-fit:contain"></a><figcaption>OpenFOAM IDDES &middot; instantaneous velocity streamlines, t = 0.12 s &middot; flow from left to right.</figcaption></figure></article>
+</div><p class="note" style="margin:0 0 24px"><a href="#forward-swept-wing" style="text-decoration:underline">View forward-swept wing aeroelasticity &rarr;</a></p>
+</div>
+<div class="case-group" id="aerodynamics"><div class="group-heading"><span>01.2</span><h3>Aerodynamics &amp; optimization</h3></div>
+
 <article class="feature" id="wing-ffd">
 <div class="feature-image"><img src="wing-ffd.png" alt="Swept wing with embedded free-form deformation control points and symmetry plane"><span>SU2 · FFD SETUP</span></div>
 <div class="feature-content"><div class="tags"><span>Adjoint</span><span>Mesh deformation</span><span>Verified workflow</span></div><h3>Fixed-lift transonic wing optimization</h3><p>A parametrized swept-wing study combining free-form deformation, direct CFD, discrete-adjoint sensitivities and constrained optimization. Independent central differences were used to check one projected gradient.</p>
